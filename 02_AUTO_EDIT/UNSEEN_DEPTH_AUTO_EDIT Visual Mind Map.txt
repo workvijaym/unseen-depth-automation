@@ -1,0 +1,21 @@
+UNSEEN_DEPTH_AUTO_EDIT/                 ← Keep this ONE master folder forever
+│
+├── 🛠️ STEP 0: ONE-TIME SETUP (New PC / Laptop only)
+│   ├── 1. Install Node.js LTS          [Runs the .js engine]
+│   └── 2. Install DaVinci Resolve      [Imports the final .fcpxml]
+│
+├── ▶️ 1_setup_episode.bat              ← Double-click to create a new episode
+│
+├── ⚙️ _engine/                         ← PERMANENT ENGINE (1 file, never touch)
+│   └── build_timeline_fcpxml.js        [Final version after transition tests]
+│
+└── 📂 EP05_AUTO_EDIT/                  ← EPISODE FOLDER (auto-created)
+    ├── ▶️ RUN_BUILD.bat                ← Double-click here to build THIS episode
+    ├── 🔊 EP05_MASTER_VO.mp3           ← DROP HERE: Voiceover audio
+    ├── 📝 EP05_MASTER_VO.srt           ← OPTION A: TurboScribe 1-word SRT
+    ├── 📋 blueprint.txt                ← OPTION B: Blank template auto-created here
+    ├── 🎬 EP05_ROUGH_CUT_AUTO.fcpxml   ← AUTO-CREATED when RUN_BUILD.bat runs
+    └── 🖼️ EP05_FINAL_FRAMES/           ← DROP HERE: Extracted PNG frames
+        ├── Sheet1/
+        ├── Sheet2/
+        └── Sheet7/
