@@ -1,85 +1,42 @@
-# Unseen Depth Studio (`@UnseenDepth`) — Full Workflow & Automation
+# Unseen Depth Automation (`@UnseenDepth`)
 
-Complete production system, documentation mirror, and local Windows automation suite for **Unseen Depth | हिंदी (`@UnseenDepth.Official`)**.
+Two-folder local Windows automation repository for **Unseen Depth Studio (`UDS` v6.3.0)** — containing only the executable scripts and setup docs for **Stage 5A (Sheet / Frame Expansion)** and **Stage 5C (Auto-Edit to DaVinci Resolve)**.
 
-- **Gemini Skill (`skill/`):** Pure Markdown (`.md`) documentation and production bibles (safe for Gemini Chat—no executable scripts).
-- **Local Scripts (`automation/`):** Source of truth for runnable `.js` and `.bat` tools used on Windows (linked from `skill/05_AUTOMATION/AUTOMATION_FILE_INDEX.md`).
+> The full `uds` skill (`SKILL.md`, scripts, visual bibles, topic bank, memory vault) stays separately in Gemini Skills as pure Markdown.
 
 ---
 
-## End-to-End Studio Mind Map (Idea -> Sheet -> Expand -> Auto-Edit -> Publish)
+## Repository Structure (2 Folders)
 
 ```text
-UNSEEN DEPTH STUDIO (Full Living Pipeline)
+unseen-depth-automation/
+├── README.md                                 # This overview & quick-start guide
+├── .gitignore                                # Ignores heavy episode media & local outputs
 │
-├── [STAGE 1] IDEA & TITLE FUNNEL
-│   ├── Contradiction-embedded topic selection (Verified Topic Bank)
-│   ├── Plain school-level English packaging titles
-│   └── GATE 1: Topic + Title Lock
+├── 01_SHEET_EXPANSION/                       # Stage 5A-1: 3×3 Storyboard Frame Extractor
+│   ├── chatgpt_worker_v16_2.js               # Brave (CDP port 9222) + Playwright extractor
+│   └── STAGE_5A1_CHATGPT_IMAGE_AUTOMATION.md # PC setup, usage & v1–v16.2 debugging notes
 │
-├── [STAGE 2] SCRIPT & MASTER VOICEOVER
-│   ├── Native spoken Hinglish script (3-Angle Arena -> 5-Viewer Panel -> Hybrid Fusion)
-│   ├── ElevenLabs narration ("Augustin - Narration, Relaxing")
-│   ├── Output: <EP>_MASTER_VO.mp3
-│   └── GATE 2: Final Audio Lock
-│
-├── [STAGE 3] AUDIO-LOCKED SCREENPLAY & EDITORIAL BLUEPRINT
-│   ├── Optional TurboScribe export -> <EP>_MASTER_VO.srt (1 word per cue)
-│   ├── Single 4-column table: editorial_blueprint.md
-│   │   (Image File | Timecode | Verbatim Spoken Script Line | Scene / Visual Action)
-│   └── GATE 3: Blueprint Lock (Drives BOTH Stage 4/5A & Stage 5C)
-│
-├── [STAGE 4] 3×3 IMAGE SHEET CREATION
-│   ├── 3×3 Environment Master Sheet + 5-Shot Episode Validation
-│   ├── Generate 3×3 Storyboard Contact Sheets (Sheet1.png .. Sheet7.png)
-│   │   (7 sheets × 9 panels = ~63 frames matching editorial_blueprint.md)
-│   ├── Mark each approved sheet LOCKED in 04_EDITORIAL_NOTE_TIMELINE.md
-│   └── GATE 4: All Sheets Approved
-│
-├── [STAGE 5A] AUTO-EXPAND & SAVE FRAMES (Local Windows Automation)
-│   ├── Script: automation/stage5a_auto_expand/chatgpt_worker_v16_2.js
-│   ├── Engine: Brave remote-debugging (CDP) + Playwright
-│   ├── Action: Expands each panel from 3×3 Sheet1..Sheet7 into 16:9 Full HD PNGs
-│   ├── Saved To: UNSEEN_DEPTH_AUTO_EDIT/<EP>_AUTO_EDIT/<EP>_FINAL_FRAMES/
-│   │             ├── Sheet1/ (S01A.png ... S05A.png)
-│   │             ├── Sheet2/ ... Sheet6/
-│   │             └── Sheet7/ (... END_CARD.png)
-│   ├── Stage 5A-2: Selective 2.5D Living-Card I2V (Omni Flash 1.2, 720p, 4.0s)
-│   └── Stage 5A-3: 16:9 Packaging Thumbnail (1280×720)
-│
-├── [STAGE 5B] LONG-FORM SEO & EDITORIAL PACK
-│   └── Clean .md pack (YouTube Long-Form + Facebook Video, chapters, sources, tags,
-│       and full 4-column editorial_blueprint.md without <!-- TEMPLATE_PLACEHOLDER -->)
-│
-├── [STAGE 5C] AUTO-EDIT -> DAVINCI RESOLVE TIMELINE (Local Windows Automation)
-│   ├── One-Time PC Setup: Install Node.js LTS + DaVinci Resolve
-│   │   (Zero Python / Zero Whisper / Zero ffmpeg)
-│   ├── Installer: automation/stage5c_auto_edit/UnseenDepth_AutoEdit_Setup.bat
-│   ├── Shared Engine: automation/stage5c_auto_edit/_engine/resolve_timeline_engine.js
-│   │   (Created ONCE in _engine/ — never duplicated per episode)
-│   │
-│   ├── Per-Episode Workspace: <EP>_AUTO_EDIT/
-│   │   ├── RUN_BUILD.bat                  (Double-click: colored pre-flight check + build)
-│   │   ├── <EP>_MASTER_VO.mp3             (Required: A1 voiceover)
-│   │   ├── editorial_blueprint.md         (Required: filled 4-column table)
-│   │   ├── <EP>_MASTER_VO.srt             (Optional: 1-word TurboScribe SRT for exact snap)
-│   │   ├── <EP>_FINAL_FRAMES/Sheet1..7/   (Required: PNGs from Stage 5A)
-│   │   └── <EP>_ROUGH_CUT_AUTO.fcpxml     (Auto-generated output)
-│   │
-│   ├── 3-Mode Auto-Check Matching:
-│   │   ├── Mode 1 (Best): editorial_blueprint.md + 1-word .srt -> phonetic word snap
-│   │   ├── Mode 2 (Fallback): editorial_blueprint.md only -> Column 2 timecodes
-│   │   └── Mode 3 (Placeholder): .srt only -> loud [WARN] + even split
-│   │
-│   ├── DaVinci Resolve Import:
-│   │   ├── Open CLEAN project or isolated bin (avoids .mp4/.png name cross-links)
-│   │   ├── File -> Import -> Timeline... -> <EP>_ROUGH_CUT_AUTO.fcpxml
-│   │   ├── Track V1: Sequential <asset-clip> PNGs (duration="3600s", min 15 frames)
-│   │   ├── Track A1: <EP>_MASTER_VO.mp3 from 00:00:00:00
-│   │   └── Outro: +4.0s hold on END_CARD.png
-│   └── GATE 5: Master 16:9 Edit & Export
-│
-└── [STAGE 6] POST-EDIT 9:16 SHORTS & REELS (After 16:9 Master Export Only)
-    ├── Turn 6A: Visual prompts (3-Color Cover + Clean-Plate background)
-    ├── Turn 6B: Short-form SEO pack (zero chapters, zero sources)
-    └── GATE 6: Publish Shorts & Reels
+└── 02_AUTO_EDIT/                             # Stage 5C: DaVinci Resolve FCPXML 1.9 Builder
+    ├── UnseenDepth_AutoEdit_Setup.bat        # All-in-one standalone installer (generates _engine + episode folder)
+    ├── STAGE_5C_AUTO_EDIT_SETUP.md           # Full SOP, 3-Mode engine spec, FCPXML lock & fixes
+    └── _engine/
+        └── resolve_timeline_engine.js        # Shared 3-mode Node.js engine (zero Python / Whisper / ffmpeg)
+```
+
+---
+
+## Quick Start
+
+### Folder 1: `01_SHEET_EXPANSION/` (Stage 5A-1)
+- Extracts 16:9 Full HD PNG frames from 3×3 storyboard contact sheets (`Sheet1`–`Sheet7`) using Brave remote debugging (CDP port 9222) and Playwright.
+- See `01_SHEET_EXPANSION/STAGE_5A1_CHATGPT_IMAGE_AUTOMATION.md` for launch commands and troubleshooting.
+
+### Folder 2: `02_AUTO_EDIT/` (Stage 5C)
+- **One-time PC setup:** Install **Node.js LTS** and **DaVinci Resolve** (no Python, Whisper, or ffmpeg needed).
+- **All-in-one installer:** Place `UnseenDepth_AutoEdit_Setup.bat` inside your local `UNSEEN_DEPTH_AUTO_EDIT\` folder and double-click it. Enter your Episode ID (e.g., `EP04`, `EP05`, `06`).
+- It automatically creates:
+  - `_engine\resolve_timeline_engine.js` (plus `README_MINDMAP.txt` and `RUN_COMMAND.txt`) — created once and shared across all episodes
+  - `<EP>_AUTO_EDIT\RUN_BUILD.bat`, starter `editorial_blueprint.md`, and `<EP>_FINAL_FRAMES\Sheet1..Sheet7\`
+- Drop `<EP>_MASTER_VO.mp3`, filled 4-column `editorial_blueprint.md` (with `<!-- TEMPLATE_PLACEHOLDER -->` removed), optional 1-word TurboScribe `.srt`, and `Sheet1..Sheet7\*.png` into `<EP>_AUTO_EDIT\`.
+- Double-click `RUN_BUILD.bat` to run the colored pre-flight check and generate `<EP>_ROUGH_CUT_AUTO.fcpxml`, then import it into a **clean DaVinci Resolve project or isolated bin** (`File → Import → Timeline...`).
