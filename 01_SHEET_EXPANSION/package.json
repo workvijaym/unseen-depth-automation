@@ -1,0 +1,12 @@
+{
+  "name": "unseen-depth-sheet-expansion-worker",
+  "version": "16.2.0",
+  "description": "Brave CDP + Playwright 3x3 storyboard contact sheet frame extractor for Unseen Depth (@UnseenDepth)",
+  "main": "chatgpt_worker_v16_2.js",
+  "scripts": {
+    "start": "node chatgpt_worker_v16_2.js"
+  },
+  "dependencies": {
+    "playwright-core": "^1.49.0"
+  }
+}
