@@ -7,42 +7,6 @@ Complete production system, documentation mirror, and local Windows automation s
 
 ---
 
-unseen-depth-studio/                          [Private GitHub Repo — Living Source of Truth]
-├── README.md                                 [Full workflow mind map + setup + live index]
-├── .gitignore                                [Keeps heavy audio/video/PNG exports out of git]
-│
-├── skill/                                    [Pure-Markdown mirror of Gemini `uds` skill]
-│   ├── SKILL.md
-│   ├── 00_ARCHIVE_INDEX.md
-│   ├── 00_CHANNEL_IDENTITY_AND_BRIEF.md
-│   ├── 00_PES_ARCHITECTURE_AND_ORIGIN_HISTORY.md
-│   ├── 01_REFERENCE_CHANNEL_TEARDOWNS.md
-│   ├── 02_PRODUCTION_BIBLE/
-│   │   ├── 01_SCRIPT_AND_HOOK_ARCHITECTURE.md
-│   │   └── 02_LOCKED_2D_VISUAL_AND_PALETTE_BIBLE.md
-│   ├── 03_CONTENT_PIPELINE/
-│   │   ├── 01_VERIFIED_TOPIC_BANK.md
-│   │   ├── EP01_MARS_VS_DEEP_OCEAN/
-│   │   ├── EP02_AMAZON_ZERO_BRIDGES/
-│   │   └── EP03_ARTIFICIAL_BLOOD/
-│   ├── 04_MEMORY_AND_LEARNING_VAULT/
-│   │   ├── 01_CHANNEL_PERMANENT_LEARNING_LEDGER.md
-│   │   └── 04_CHANNEL_DECISIONS_AND_CHANGELOG.md
-│   └── 05_AUTOMATION/
-│       ├── PIPELINE_OVERVIEW.md
-│       ├── AUTOMATION_FILE_INDEX.md          [Direct links to `automation/` scripts below]
-│       ├── STAGE_5A1_CHATGPT_IMAGE_AUTOMATION.md
-│       └── STAGE_5C_AUTO_EDIT_SETUP.md
-│
-└── automation/                               [Runnable Windows scripts — NOT uploaded to Gemini]
-    ├── stage5a_auto_expand/
-    │   └── chatgpt_worker_v16_2.js           [Brave/Playwright CDP 3×3 frame extractor]
-    └── stage5c_auto_edit/
-        ├── UnseenDepth_AutoEdit_Setup.bat    [All-in-one installer & episode workspace builder]
-        └── _engine/
-            └── resolve_timeline_engine.js    [Shared 3-mode FCPXML 1.9 timeline builder]
-
-
 ## End-to-End Studio Mind Map (Idea -> Sheet -> Expand -> Auto-Edit -> Publish)
 
 ```text
